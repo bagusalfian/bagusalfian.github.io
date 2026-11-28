@@ -1,4 +1,4 @@
-const CACHE = 'profil-bagus-v6';
+const CACHE = 'profil-bagus-v7';
 const ASSETS = ['/', '/manifest.webmanifest', '/icon.svg', '/icon-maskable.svg'];
 
 self.addEventListener('install', (event) => {
