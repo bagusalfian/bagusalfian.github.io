@@ -1,4 +1,4 @@
-const CACHE = 'profil-bagus-v8';
+const CACHE = 'profil-bagus-v9';
 const ASSETS = ['/', '/manifest.webmanifest', '/icon.svg', '/icon-maskable.svg'];
 
 self.addEventListener('install', (event) => {
@@ -21,6 +21,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Hanya layani request asal yang sama; panggilan API (misalnya
+  // penghitung online ke Firestore) harus selalu ke jaringan supaya
+  // angkanya live, bukan dari cache.
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const network = fetch(event.request)
